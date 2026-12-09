@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIV Tanpa Gejala — Kenali, Cegah, Tes Dini</title>
+<style>
+  :root{
+    --merah:#c8102e;
+    --merah-tua:#8a0a1f;
+    --merah-muda:#fff0f2;
+    --gelap:#1a1a2e;
+    --abu:#f4f5f7;
+    --teks:#2b2b2b;
+    --hijau:#0e9f6e;
+    --kuning:#e3a008;
+    --border:#e2e4e9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+  body{
+    font-family:'Segoe UI',system-ui,Arial,sans-serif;
+    color:var(--teks);line-height:1.7;background:#fff;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav{
+    position:sticky;top:0;z-index:1000;
+    background:rgba(26,26,46,.97);backdrop-filter:blur(8px);
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 24px;box-shadow:0 2px 14px rgba(0,0,0,.18);
+  }
+  nav .logo{color:#fff;font-weight:800;font-size:1.05rem;display:flex;align-items:center;gap:8px;}
+  nav .logo span{color:var(--merah);}
+  nav ul{display:flex;gap:6px;list-style:none;flex-wrap:wrap;}
+  nav a{
+    color:#cfd2dc;text-decoration:none;font-size:.85rem;font-weight:600;
+    padding:8px 12px;border-radius:8px;transition:.2s;
+  }
+  nav a:hover{background:var(--merah);color:#fff;}
+  .nav-toggle{display:none;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer;}
+
+  /* ===== HERO ===== */
+  header.hero{
+    background:linear-gradient(135deg,var(--merah-tua) 0%,var(--merah) 55%,#e63946 100%);
+    color:#fff;padding:70px 24px 90px;text-align:center;position:relative;overflow:hidden;
+  }
+  header.hero::after{
+    content:"";position:absolute;bottom:-2px;left:0;width:100%;height:60px;
+    background:#fff;clip-path:polygon(0 100%,100% 100%,100% 0,0 100%);
+  }
+  header.hero h1{font-size:2.4rem;max-width:850px;margin:0 auto 16px;line-height:1.25;animation:fadeUp .8s ease;}
+  header.hero p{max-width:680px;margin:0 auto;font-size:1.05rem;opacity:.95;animation:fadeUp 1s ease;}
+  .badge{
+    display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);
+    padding:6px 16px;border-radius:50px;font-size:.8rem;font-weight:700;letter-spacing:1px;
+    margin-bottom:18px;text-transform:uppercase;animation:fadeUp .6s ease;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+  /* ===== SECTION ===== */
+  section{padding:60px 24px;max-width:1100px;margin:0 auto;}
+  .section-title{font-size:1.8rem;color:var(--merah-tua);margin-bottom:8px;position:relative;display:inline-block;}
+  .section-title::after{
+    content:"";display:block;width:60px;height:4px;background:var(--merah);
+    margin-top:8px;border-radius:2px;
+  }
+  .section-sub{color:#666;margin-bottom:30px;font-size:1rem;}
+
+  /* ===== STAT CARDS ===== */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:10px;}
+  .stat{
+    background:var(--merah-muda);border:1px solid #f7cdd4;border-radius:16px;
+    padding:26px 20px;text-align:center;transition:.3s;
+  }
+  .stat:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(200,16,46,.18);}
+  .stat .num{font-size:2.1rem;font-weight:800;color:var(--merah);}
+  .stat .label{font-size:.88rem;color:#555;margin-top:6px;}
+
+  /* ===== ACCORDION ===== */
+  .accordion{margin-top:10px;}
+  .acc-item{border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden;background:#fff;}
+  .acc-head{
+    width:100%;text-align:left;background:#fff;border:none;cursor:pointer;
+    padding:18px 20px;font-size:1rem;font-weight:700;color:var(--gelap);
+    display:flex;justify-content:space-between;align-items:center;transition:.2s;
+  }
+  .acc-head:hover{background:var(--merah-muda);}
+  .acc-head .icon{color:var(--merah);font-size:1.2rem;transition:transform .3s;}
+  .acc-item.open .acc-head{background:var(--merah-muda);color:var(--merah-tua);}
+  .acc-item.open .acc-head .icon{transform:rotate(45deg);}
+  .acc-body{max-height:0;overflow:hidden;transition:max-height .4s ease;padding:0 20px;}
+  .acc-item.open .acc-body{max-height:700px;padding:6px 20px 20px;}
+  .acc-body ul{padding-left:20px;}
+  .acc-body li{margin-bottom:6px;}
+
+  /* ===== TAB INTERAKTIF ===== */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+  .tab-btn{
+    padding:10px 20px;border:2px solid var(--merah);background:#fff;color:var(--merah);
+    border-radius:50px;cursor:pointer;font-weight:700;font-size:.9rem;transition:.2s;
+  }
+  .tab-btn.active,.tab-btn:hover{background:var(--merah);color:#fff;}
+  .tab-panel{display:none;animation:fadeUp .4s ease;}
+  .tab-panel.active{display:block;}
+
+  /* ===== CHECKLIST ===== */
+  .checklist{background:var(--abu);border-radius:16px;padding:26px;margin-top:10px;}
+  .check-item{
+    display:flex;align-items:flex-start;gap:14px;padding:12px 0;
+    border-bottom:1px dashed #ccc;
+  }
+  .check-item:last-child{border-bottom:none;}
+  .check-item input{width:22px;height:22px;accent-color:var(--merah);cursor:pointer;margin-top:3px;flex-shrink:0;}
+  .check-item label{font-size:.98rem;cursor:pointer;}
+  .check-item input:checked + label{text-decoration:line-through;color:#888;}
+  .check-progress{margin-top:18px;font-weight:700;color:var(--merah-tua);}
+
+  /* ===== QUIZ ===== */
+  .quiz{background:#fff;border:2px solid var(--border);border-radius:16px;padding:26px;margin-top:10px;}
+  .quiz h4{margin-bottom:14px;font-size:1.1rem;color:var(--gelap);}
+  .quiz-option{
+    display:block;width:100%;text-align:left;padding:14px 18px;margin-bottom:10px;
+    border:2px solid var(--border);border-radius:10px;background:#fff;cursor:pointer;
+    font-size:.95rem;transition:.2s;
+  }
+  .quiz-option:hover{border-color:var(--merah);background:var(--merah-muda);}
+  .quiz-option.correct{border-color:var(--hijau);background:#e7f8f1;color:#065f46;font-weight:700;}
+  .quiz-option.wrong{border-color:#e02424;background:#fdeaea;color:#9b1c1c;}
+  .quiz-option:disabled{cursor:default;}
+  .quiz-feedback{margin-top:12px;font-weight:700;font-size:.95rem;min-height:24px;}
+  .quiz-next{margin-top:12px;padding:10px 22px;background:var(--merah);color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:700;display:none;}
+  .quiz-next:hover{background:var(--merah-tua);}
+
+  /* ===== TIMELINE / FASE ===== */
+  .timeline{position:relative;margin-top:20px;padding-left:32px;}
+  .timeline::before{
+    content:"";position:absolute;left:10px;top:6px;bottom:6px;width:4px;
+    background:linear-gradient(var(--merah),#f6b3bc);border-radius:2px;
+  }
+  .tl-item{position:relative;margin-bottom:26px;}
+  .tl-item::before{
+    content:"";position:absolute;left:-32px;top:4px;width:18px;height:18px;
+    border-radius:50%;background:#fff;border:4px solid var(--merah);
+  }
+  .tl-item h4{color:var(--merah-tua);font-size:1.05rem;margin-bottom:4px;}
+  .tl-item p{font-size:.93rem;color:#555;}
+
+  /* ===== CTA ===== */
+  .cta{
+    background:linear-gradient(135deg,var(--gelap),#2e2e4d);color:#fff;
+    border-radius:20px;padding:44px 28px;text-align:center;margin:40px auto;
+    max-width:1050px;
+  }
+  .cta h2{font-size:1.7rem;margin-bottom:12px;}
+  .cta p{opacity:.9;max-width:620px;margin:0 auto 22px;}
+  .cta .quote{font-style:italic;font-size:1.1rem;border-left:4px solid var(--merah);padding-left:18px;text-align:left;max-width:700px;margin:22px auto 0;}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--gelap);color:#aab;text-align:center;padding:30px 20px;font-size:.85rem;}
+  footer strong{color:#fff;}
+
+  /* ===== BACK TO TOP ===== */
+  #topBtn{
+    position:fixed;bottom:26px;right:26px;width:48px;height:48px;border-radius:50%;
+    background:var(--merah);color:#fff;border:none;font-size:1.3rem;cursor:pointer;
+    box-shadow:0 6px 18px rgba(200,16,46,.4);display:none;z-index:999;transition:.3s;
+  }
+  #topBtn:hover{background:var(--merah-tua);transform:translateY(-4px);}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:768px){
+    header.hero h1{font-size:1.7rem;}
+    nav ul{
+      position:absolute;top:100%;left:0;width:100%;background:var(--gelap);
+      flex-direction:column;padding:14px;display:none;
+    }
+    nav ul.show{display:flex;}
+    .nav-toggle{display:block;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <div class="logo">🩸 HIV<span>TanpaGejala</span></div>
+  <button class="nav-toggle" onclick="document.querySelector('nav ul').classList.toggle('show')">☰</button>
+  <ul>
+    <li><a href="#fakta">Fakta</a></li>
+    <li><a href="#risiko">Risiko</a></li>
+    <li><a href="#tanda">Tanda Klinis</a></li>
+    <li><a href="#cek">Cek Mandiri</a></li>
+    <li><a href="#kuis">Kuis</a></li>
+    <li><a href="#fase">Fase HIV</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="badge">Edukasi Kesehatan • ANTARA 2026</div>
+  <h1>Infeksi HIV Bisa Tanpa Gejala</h1>
+  <p>Kenali kondisi yang perlu segera tes. Jangan tunggu gejala muncul — virus bisa merusak kekebalan tubuh secara perlahan selama bertahun-tahun.</p>
+</header>
+
+<!-- ===== FAKTA / STAT ===== -->
+<section id="fakta">
+  <h2 class="section-title">Fakta Situasi HIV di Indonesia</h2>
+  <p class="section-sub">Data estimasi Kementerian Kesehatan RI (Imran Pambudi, Direktur Kesehatan Kelompok Rentan).</p>
+  <div class="stats">
+    <div class="stat"><div class="num">±570.000</div><div class="label">Estimasi ODHIV 2023–2024</div></div>
+    <div class="stat"><div class="num">±564.000</div><div class="label">Estimasi ODHIV 2025</div></div>
+    <div class="stat"><div class="num">±27.000</div><div class="label">Kematian akibat HIV/AIDS 2023</div></div>
+    <div class="stat"><div class="num">±24.000</div><div class="label">Kematian akibat HIV/AIDS 2024</div></div>
+  </div>
+</section>
+
+<!-- ===== RISIKO (ACCORDION) ===== -->
+<section id="risiko">
+  <h2 class="section-title">Dua Dasar Pertimbangan Segera Tes</h2>
+  <p class="section-sub">Klik tiap bagian untuk melihat detail.</p>
+  <div class="accordion">
+    <div class="acc-item">
+      <button class="acc-head">A. Perilaku Berisiko <span class="icon">+</span></button>
+      <div class="acc-body">
+        <ul>
+          <li>Hubungan seksual tidak aman / tanpa kondom</li>
+          <li>Berganti-ganti pasangan seksual</li>
+          <li>Memiliki pasangan dengan status HIV positif atau berperilaku berisiko</li>
+          <li>Berbagi jarum suntik (pengguna napza suntik)</li>
+          <li>Penggunaan alat tajam tidak steril (jarum tato atau tindik)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-head">B. Kondisi Tertentu <span class="icon">+</span></button>
+      <div class="acc-body">
+        <ul>
+          <li>Penderita Infeksi Menular Seksual (IMS) lain</li>
+          <li>Pasien Tuberkulosis (TBC)</li>
+          <li>Pasien Hepatitis B/C</li>
+          <li>Seluruh ibu hamil (mencegah penularan ibu ke anak)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-head">C. Tanda Klinis yang Patut Dicurigai <span class="icon">+</span></button>
+      <div class="acc-body">
+        <ul>
+          <li>Penurunan berat badan drastis &gt;10% tanpa sebab jelas</li>
+          <li>Demam lebih dari 1 bulan</li>
+          <li>Diare kronis</li>
+          <li>Sariawan atau infeksi jamur mulut berulang</li>
+          <li>Pembesaran kelenjar getah bening yang menetap</li>
+          <li>Herpes zoster berulang</li>
+          <li>Infeksi berat lainnya</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TANDA KLINIS (TABS) ===== -->
+<section id="tanda">
+  <h2 class="section-title">Kenali Tanda &amp; Kelompok Prioritas</h2>
+  <p class="section-sub">Pilih kategori untuk melihat daftar lengkap.</p>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="t1">Perilaku Berisiko</button>
+    <button class="tab-btn" data-tab="t2">Kelompok Prioritas</button>
+    <button class="tab-btn" data-tab="t3">Gejala Waspada</button>
+  </div>
+  <div class="tab-panel active" id="t1">
+    <ul>
+      <li>Seks tanpa kondom dengan pasangan berisiko</li>
+      <li>Berganti-ganti pasangan seksual</li>
+      <li>Berbagi jarum suntik / napza suntik</li>
+      <li>Tato atau tindik dengan alat tidak steril</li>
+    </ul>
+  </div>
+  <div class="tab-panel" id="t2">
+    <ul>
+      <li>Penderita IMS lain (sifilis, gonore, dll.)</li>
+      <li>Pasien TBC</li>
+      <li>Pasien Hepatitis B/C</li>
+      <li>Seluruh ibu hamil</li>
+    </ul>
+  </div>
+  <div class="tab-panel" id="t3">
+    <ul>
+      <li>Turun berat badan &gt;10% tanpa sebab</li>
+      <li>Demam &gt;1 bulan</li>
+      <li>Diare kronis</li>
+      <li>Sariawan/jamur mulut berulang</li>
+      <li>Kelenjar getah bening membesar menetap</li>
+      <li>Herpes zoster berulang</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== CEK MANDIRI ===== -->
+<section id="cek">
+  <h2 class="section-title">Cek Mandiri: Apakah Anda Perlu Tes?</h2>
+  <p class="section-sub">Centang yang sesuai dengan kondisi Anda. Ini bukan diagnosis medis, hanya panduan awal.</p>
+  <div class="checklist">
+    <div class="check-item"><input type="checkbox" id="c1"><label for="c1">Pernah berhubungan seks tanpa kondom dengan pasangan berisiko</label></div>
+    <div class="check-item"><input type="checkbox" id="c2"><label for="c2">Berganti-ganti pasangan seksual</label></div>
+    <div class="check-item"><input type="checkbox" id="c3"><label for="c3">Pernah berbagi jarum suntik</label></div>
+    <div class="check-item"><input type="checkbox" id="c4"><label for="c4">Pernah tato/tindik dengan alat tidak steril</label></div>
+    <div class="check-item"><input type="checkbox" id="c5"><label for="c5">Memiliki IMS lain, TBC, atau Hepatitis B/C</label></div>
+    <div class="check-item"><input type="checkbox" id="c6"><label for="c6">Sedang hamil</label></div>
+    <div class="check-item"><input type="checkbox" id="c7"><label for="c7">Mengalami demam &gt;1 bulan / turun BB drastis / diare kronis</label></div>
+    <div class="check-progress" id="progressText">0 dari 7 tercentang</div>
+  </div>
+</section>
+
+<!-- ===== KUIS ===== -->
+<section id="kuis">
+  <h2 class="section-title">Kuis Singkat: Seberapa Paham Anda?</h2>
+  <p class="section-sub">Uji pemahaman Anda tentang HIV tanpa gejala.</p>
+  <div class="quiz">
+    <h4 id="qText">Memuat pertanyaan...</h4>
+    <div id="qOptions"></div>
+    <div class="quiz-feedback" id="qFeedback"></div>
+    <button class="quiz-next" id="qNext">Pertanyaan Berikutnya →</button>
+    <div id="qScore" style="margin-top:14px;font-weight:700;color:var(--merah-tua);"></div>
+  </div>
+</section>
+
+<!-- ===== FASE HIV ===== -->
+<section id="fase">
+  <h2 class="section-title">Fase Perjalanan Infeksi HIV</h2>
+  <p class="section-sub">Tanpa deteksi &amp; terapi ARV, HIV berkembang melalui tahapan berikut.</p>
+  <div class="timeline">
+    <div class="tl-item"><h4>1. Fase Akut</h4><p>Beberapa minggu setelah infeksi, bisa muncul gejala mirip flu. Sering tidak disadari.</p></div>
+    <div class="tl-item"><h4>2. Fase Asimtomatik (Tanpa Gejala)</h4><p>Dapat berlangsung bertahun-tahun. Penderita merasa sehat, tetapi virus terus merusak sistem kekebalan.</p></div>
+    <div class="tl-item"><h4>3. Fase Simtomatik</h4><p>Muncul gejala seperti demam berkepanjangan, diare kronis, penurunan berat badan, infeksi jamur.</p></div>
+    <div class="tl-item"><h4>4. Fase AIDS</h4><p>CD4 turun drastis. Rentan infeksi oportunistik berat: TBC berat, pneumonia, toksoplasmosis, meningitis. Berisiko tinggi kematian.</p></div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<div class="cta">
+  <h2>Deteksi Dini Menyelamatkan Nyawa</h2>
+  <p>Tes HIV tersedia gratis di puskesmas dan layanan kesehatan. Semakin cepat diketahui, semakin cepat terapi ARV dimulai — kekebalan terjaga, penularan dicegah.</p>
+  <div class="quote">“Jangan menunggu gejala muncul untuk melakukan tes HIV.”<br><span style="font-size:.9rem;opacity:.8;">— dr. Restuti Hidayani Saragih, Sp.PD (PB IDI)</span></div>
+</div>
+
+<footer>
+  <strong>Sumber:</strong> ANTARA, 3 Desember 2026 &bull; Disusun sebagai media edukasi interaktif.<br>
+  Konten ini bukan pengganti konsultasi medis profesional.
+</footer>
+
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+/* ===== ACCORDION ===== */
+document.querySelectorAll('.acc-head').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.parentElement;
+    item.classList.toggle('open');
+  });
+});
+
+/* ===== TABS ===== */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ===== CHECKLIST ===== */
+const checks=document.querySelectorAll('.check-item input');
+checks.forEach(c=>c.addEventListener('change',()=>{
+  const n=document.querySelectorAll('.check-item input:checked').length;
+  let txt=`${n} dari ${checks.length} tercentang`;
+  if(n>=1) txt+=' → Disarankan konsultasi & tes HIV.';
+  if(n>=3) txt+=' ⚠️ Risiko lebih tinggi, segera tes!';
+  document.getElementById('progressText').textContent=txt;
+}));
+
+/* ===== QUIZ ===== */
+const quizData=[
+  {q:"Apakah infeksi HIV selalu menunjukkan gejala di awal?",
+   o:["Ya, selalu ada gejala","Tidak, bisa tanpa gejala bertahun-tahun","Hanya pada anak-anak","Hanya pada laki-laki"],
+   a:1},
+  {q:"Siapa yang sangat dianjurkan tes HIV?",
+   o:["Hanya pengguna napza","Hanya orang dengan gejala","Ibu hamil & penderita TBC/Hepatitis/IMS","Hanya pasangan ODHIV"],
+   a:2},
+  {q:"Apa risiko keterlambatan deteksi HIV?",
+   o:["Tidak ada risiko","CD4 menurun hingga fase AIDS","Virus hilang sendiri","Tidak berpengaruh pada penularan"],
+   a:1},
+  {q:"Berapa lama demam yang perlu diwaspadai sebagai tanda tes HIV?",
+   o:["1 hari","3 hari","Lebih dari 1 bulan","1 minggu"],
+   a:2}
+];
+let qi=0, score=0, answered=false;
+const qText=document.getElementById('qText');
+const qOptions=document.getElementById('qOptions');
+const qFeedback=document.getElementById('qFeedback');
+const qNext=document.getElementById('qNext');
+const qScore=document.getElementById('qScore');
+
+function loadQuestion(){
+  answered=false;
+  qFeedback.textContent='';
+  qNext.style.display='none';
+  const cur=quizData[qi];
+  qText.textContent=`${qi+1}. ${cur.q}`;
+  qOptions.innerHTML='';
+  cur.o.forEach((opt,i)=>{
+    const b=document.createElement('button');
+    b.className='quiz-option';
+    b.textContent=opt;
+    b.onclick=()=>selectAnswer(i,b);
+    qOptions.appendChild(b);
+  });
+  qScore.textContent=`Skor: ${score} / ${quizData.length}`;
+}
+
+function selectAnswer(i,btn){
+  if(answered) return;
+  answered=true;
+  const cur=quizData[qi];
+  const buttons=qOptions.querySelectorAll('.quiz-option');
+  buttons.forEach(b=>b.disabled=true);
+  if(i===cur.a){
+    btn.classList.add('correct');
+    qFeedback.textContent='✅ Benar!';
+    qFeedback.style.color='var(--hijau)';
+    score++;
+  }else{
+    btn.classList.add('wrong');
+    buttons[cur.a].classList.add('correct');
+    qFeedback.textContent='❌ Kurang tepat. Jawaban benar ditandai hijau.';
+    qFeedback.style.color='#e02424';
+  }
+  qScore.textContent=`Skor: ${score} / ${quizData.length}`;
+  if(qi<quizData.length-1){
+    qNext.style.display='inline-block';
+  }else{
+    qNext.style.display='inline-block';
+    qNext.textContent='Lihat Hasil Akhir 🔄';
+  }
+}
+
+qNext.onclick=()=>{
+  if(qi<quizData.length-1){
+    qi++;
+    loadQuestion();
+  }else{
+    qOptions.innerHTML='';
+    qText.textContent='Kuis Selesai!';
+    qFeedback.textContent=`Skor akhir Anda: ${score} / ${quizData.length}`;
+    qFeedback.style.color='var(--merah-tua)';
+    qNext.textContent='Ulangi Kuis 🔁';
+    qNext.onclick=()=>{qi=0;score=0;loadQuestion();qNext.textContent='Pertanyaan Berikutnya →';qNext.onclick=originalNext;};
+  }
+};
+const originalNext=qNext.onclick;
+loadQuestion();
+
+/* ===== BACK TO TOP ===== */
+window.addEventListener('scroll',()=>{
+  document.getElementById('topBtn').style.display=window.scrollY>400?'block':'none';
+});
+</script>
+</body>
+</html>
